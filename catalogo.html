@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAVORE CONGELADOS - Catálogo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+    body { font-family: 'Montserrat', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#fdfcf6] relative">
+
+  <!-- Barra de navegación -->
+  <nav class="bg-[#1e2a78] text-white py-4 px-6 flex justify-between items-center fixed w-full z-50 top-0 shadow-md">
+    <div class="flex items-center gap-6">
+      <a href="index.html" class="hover:underline">Inicio</a>
+      <a href="#congelados" class="hover:underline">Congelados</a>
+      <a href="#viandas" class="hover:underline">Viandas</a>
+      <a href="#postres" class="hover:underline">Postres</a>
+    </div>
+    <h1 class="text-xl font-bold">SAVORE CONGELADOS</h1>
+  </nav>
+
+  <!-- Icono de carrito fijo -->
+  <a href="https://wa.me/tu_numero" 
+     class="fixed bottom-6 right-6 bg-[#a37b3c] p-4 rounded-full shadow-lg hover:bg-[#8c652f] transition z-50">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-6-9v9" />
+    </svg>
+  </a>
+
+  <!-- Espacio superior para que el nav fijo no tape contenido -->
+  <div class="h-20"></div>
+
+  <!-- Catálogo: Sección Congelados -->
+  <section id="congelados" class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-[#1e2a78] mb-10 text-center">Empanadas</h2>
+      
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Producto / Pack -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+          <img src="img/pack-familiar.png" alt="Pack Familiar" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h3 class="text-[#1e2a78] text-2xl font-bold mb-2">Pack Familiar</h3>
+            <p class="text-[#a37b3c] mb-4">Este pack incluye 5 viandas de 1 kg, listas para disfrutar en familia.</p>
+            <ul class="text-[#333] mb-4 list-disc list-inside text-sm">
+              <li>Osobuco al malbec con papas al horno</li>
+            </ul>
+            <p class="text-[#1e2a78] text-xl font-bold mb-4">$65.000</p>
+            <div class="flex items-center gap-3 mb-4">
+              <button class="bg-[#1e2a78] text-white px-3 py-1 rounded">-</button>
+              <span>1</span>
+              <button class="bg-[#1e2a78] text-white px-3 py-1 rounded">+</button>
+            </div>
+            <a href="https://wa.me/tu_numero?text=Quiero%20el%20Pack%20Familiar" 
+               class="block bg-[#a37b3c] text-white text-center py-2 rounded font-bold hover:bg-[#8c652f] transition">
+              Pedir por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Agregar más productos siguiendo la misma estructura -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Separador para la siguiente sección -->
+  <section id="viandas" class="py-16 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-[#1e2a78] mb-10 text-center">Viandas</h2>
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Productos de viandas -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Otra sección ejemplo: Postres -->
+  <section id="postres" class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-[#1e2a78] mb-10 text-center">Postres</h2>
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Productos de postres -->
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

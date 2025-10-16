@@ -1,0 +1,87 @@
+<section class="w-full max-w-6xl mx-auto my-10">
+  <!-- Carrusel de comentarios -->
+  <div class="relative overflow-hidden rounded-lg bg-white shadow-md h-40">
+    <div id="commentsCarousel" class="flex animate-scrollLeft space-x-4">
+      <div class="comment-box bg-white border border-gray-300 rounded-lg p-4 shadow min-w-[250px]">
+        <strong>Juan:</strong>
+        <p>¡Excelente artículo, muy útil!</p>
+      </div>
+      <div class="comment-box bg-white border border-gray-300 rounded-lg p-4 shadow min-w-[250px]">
+        <strong>María:</strong>
+        <p>Me encantó la explicación, gracias por compartir.</p>
+      </div>
+      <div class="comment-box bg-white border border-gray-300 rounded-lg p-4 shadow min-w-[250px]">
+        <strong>Ana:</strong>
+        <p>Lo probé y funciona perfecto, recomendable.</p>
+      </div>
+      <!-- Comentarios duplicados para carrusel infinito -->
+      <div class="comment-box bg-white border border-gray-300 rounded-lg p-4 shadow min-w-[250px]">
+        <strong>Juan:</strong>
+        <p>¡Excelente artículo, muy útil!</p>
+      </div>
+      <div class="comment-box bg-white border border-gray-300 rounded-lg p-4 shadow min-w-[250px]">
+        <strong>María:</strong>
+        <p>Me encantó la explicación, gracias por compartir.</p>
+      </div>
+      <div class="comment-box bg-white border border-gray-300 rounded-lg p-4 shadow min-w-[250px]">
+        <strong>Ana:</strong>
+        <p>Lo probé y funciona perfecto, recomendable.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulario para agregar comentarios -->
+  <div class="mt-6 flex flex-col space-y-3">
+    <textarea id="commentText" class="border rounded-lg p-3 h-24 resize-none" placeholder="Escribe tu comentario (máx 200 palabras)"></textarea>
+    <input id="commentName" class="border rounded-lg p-3" type="text" placeholder="Tu nombre">
+    <button onclick="addComment()" class="bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">Agregar comentario</button>
+  </div>
+</section>
+
+<!-- Animación con Tailwind -->
+<style>
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* Desplazamiento de la mitad para efecto infinito */
+}
+.animate-scrollLeft {
+  animation: scrollLeft 40s linear infinite; /* Más lenta que antes */
+}
+.comment-box p {
+  margin: 0;
+  word-wrap: break-word;
+}
+</style>
+
+<script>
+function addComment() {
+  const text = document.getElementById('commentText').value.trim();
+  const name = document.getElementById('commentName').value.trim();
+  if (!text || !name) {
+    alert('Por favor completa tu nombre y comentario.');
+    return;
+  }
+
+  const words = text.split(/\s+/);
+  if (words.length > 200) {
+    alert('Tu comentario no puede superar las 200 palabras.');
+    return;
+  }
+
+  const commentDiv = document.createElement('div');
+  commentDiv.className = 'comment-box bg-white border border-gray-300 rounded-lg p-4 shadow min-w-[250px]';
+  commentDiv.innerHTML = `<strong>${name}:</strong><p>${text}</p>`;
+
+  const carousel = document.getElementById('commentsCarousel');
+  carousel.appendChild(commentDiv);
+  carousel.appendChild(commentDiv.cloneNode(true)); // Duplicar para infinito
+
+  // Reiniciar animación para que incluya el nuevo comentario
+  carousel.style.animation = 'none';
+  void carousel.offsetWidth;
+  carousel.style.animation = '';
+  
+  document.getElementById('commentText').value = '';
+  document.getElementById('commentName').value = '';
+}
+</script>
